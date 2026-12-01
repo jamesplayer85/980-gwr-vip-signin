@@ -106,7 +106,7 @@
                 <label for="vipName">Full name <span class="req">*</span></label>
                 <input id="vipName" type="text" list="vipNameSuggestions" placeholder="e.g. Jamie Lee" autocomplete="off">
                 <datalist id="vipNameSuggestions"></datalist>
-                <div class="hint">If this name matches someone already on the roster, new dates are added to their existing entry — it won't use up another of the 15 slots.</div>
+                <div class="hint">If this name matches someone already on the roster, new dates are added to their existing entry — it won't use up another VIP slot.</div>
               </div>
 
               <div class="field">
@@ -540,7 +540,7 @@ $('vipForm').onsubmit = async (e) => {
     const r = await server('vipCreatePasses', { token: state.token, fullName, dates, vehicleRequired, vehicleReg, parkingType, email });
     state.roster = r.roster;
     state.passes = r.passes;
-    $('rosterPill').textContent = `${r.roster.length} of 15 VIP slots used`;
+    $('rosterPill').textContent = `${r.roster.length} of ${r.rosterCap || 30} VIP slots used`;
     $('vipNameSuggestions').innerHTML = r.roster.map(p => `<option value="${escHtml(p.fullName)}">`).join('');
     renderPasses();
     renderRosterSigning();
